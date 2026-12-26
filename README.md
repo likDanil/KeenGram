@@ -8,7 +8,11 @@ KeenGram превращает Telegram в файловое хранилище д
 
 ## Установка
 
-Нужен роутер Keenetic или Netcraze с Entware `aarch64-k3.10` и поддержкой FUSE. Выполните по SSH от имени root:
+Нужен роутер Keenetic или Netcraze с FUSE и Entware `aarch64-k3.10` или `mipselsf-k3.4` (MIPS little-endian). Установщик сам выбирает подходящий архив.
+
+Сборок для MIPS big-endian (`mipssf-k3.4`) не будет. TDLib поддерживает только little-endian.
+
+Подключитесь к роутеру по SSH и выполните от имени root.
 
 ```sh
 opkg update && opkg install curl ca-bundle && kg_install=$(curl -fsSL https://github.com/likDanil/KeenGram/releases/latest/download/install-keengram.sh) && sh -c "$kg_install" --
@@ -27,3 +31,7 @@ kg_uninstall=$(curl -fsSL https://github.com/likDanil/KeenGram/releases/download
 ```
 
 Команда остановит и удалит веб-панель. Сессия Telegram и настройки сохранятся для повторной установки. Чтобы удалить и локальные данные, добавьте `--purge` после `--` в той же команде. Сообщения и файлы в Telegram сохранятся.
+
+## Благодарность
+
+Спасибо авторам Tele2Drive за исходную идею KeenGram. [Tele2Drive](https://github.com/dimzfrantic/Tele2Drive)
