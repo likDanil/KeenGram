@@ -1,2 +1,19 @@
 # KeenGram
-Lightweight Telegram-powered cloud storage for Keenetic routers, built for Entware.
+
+KeenGram превращает Telegram в файловое хранилище для вашей домашней сети. Он работает на роутере Keenetic или Netcraze и показывает файлы из «Избранного» и выбранных чатов как обычные папки.
+
+- Открывайте документы и фотографии Telegram через сетевую папку на компьютере.
+- Копируйте новые файлы в папку загрузки, чтобы отправить их в выбранный чат.
+- Подключайте аккаунт по QR-коду и выбирайте папки через веб-панель.
+
+## Установка
+
+Нужен роутер Keenetic или Netcraze с Entware `aarch64-k3.10` и поддержкой FUSE. Выполните по SSH от имени root:
+
+```sh
+opkg update && opkg install curl ca-bundle && kg_install=$(curl -fsSL https://github.com/likDanil/KeenGram/releases/latest/download/install-keengram.sh) && sh -c "$kg_install" --
+```
+
+Откройте в браузере адрес роутера с портом `8787`, например [http://192.168.1.1:8787/](http://192.168.1.1:8787/). Если у вашего роутера другой адрес, допишите его после `--` в команде установки. Войдите с учётной записью роутера и подключите Telegram. Для доступа к папкам с компьютера используйте сетевой ресурс роутера.
+
+Используйте панель в доверенной локальной сети. [Скачать релиз](https://github.com/likDanil/KeenGram/releases/latest).
